@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Trainer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-left">
+            <h1>
+                <span class="small">TREINO</span><br>
+                <span class="big">SOB MEDIDA</span>
+            </h1>
+
+            <p class="name">
+                TIAGO SOUZA<br>
+                <span>Personal Trainer</span>
+            </p>
+        </div>
+
+        <div class="hero-right">
+            <h1>Desafie-se com um<br><strong>Treinador Pessoal</strong></h1>
+
+            <p>
+                Supere seus limites e descubra<br>
+                do que você é capaz.
+            </p>
+
+            <a href="#" class="cta">CONTATO</a>
+            <a href="https://www.instagram.com/monte1ro__/" 
+            class="cta instagram" 
+            target="_blank" 
+            rel="noopener noreferrer">
+            INSTAGRAM
+            </a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+        <img src="{{ url_for('static', filename='img/img_home_personal.png') }}" alt="Personal Trainer">
+    </div>
+</section>
+
+
+
+<section class="benefits">
+    <h2>O que você vai conquistar</h2>
+
+    <div class="benefits-grid">
+        <div class="benefit">
+            <h3>🔥 Emagrecimento</h3>
+            <p>Perda de gordura com saúde e constância.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>💪 Ganho de Massa</h3>
+            <p>Treinos focados em hipertrofia e força.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>⚡ Mais Disposição</h3>
+            <p>Energia para o dia a dia e qualidade de vida.</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="process">
+    <h2>Como funciona o acompanhamento</h2>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">01</div>
+            <p>Avaliação física inicial</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <p>Plano de treino personalizado</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <p>Acompanhamento e evolução</p>
+        </div>
+    </div>
+</section>
+
+
+<section class="testimonials">
+    <h2>Resultados reais</h2>
+
+    <div class="testimonial-wrapper">
+        <div class="testimonial-track">
+
+            <div class="testimonial">
+                <p>“Em 3 meses perdi 8kg e mudei minha rotina.”</p>
+                <span>— João, aluno</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Nunca consegui manter constância antes.”</p>
+                <span>— Carlos, aluno</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Treinos práticos e acompanhamento de verdade.”</p>
+                <span>— Rafael, aluno</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Mais disposição e confiança no dia a dia.”</p>
+                <span>— Lucas, aluno</span>
+            </div>
+
+            <!-- DUPLICAÇÃO PARA LOOP PERFEITO -->
+            <div class="testimonial">
+                <p>“Em 3 meses perdi 8kg e mudei minha rotina.”</p>
+                <span>— João, aluno</span>
+            </div>
+
+            <div class="testimonial">
+                <p>“Nunca consegui manter constância antes.”</p>
+                <span>— Carlos, aluno</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="final-cta">
+    <h2>Pronto para transformar seu corpo?</h2>
+    <a href="#" class="cta">Agendar avaliação gratuita</a>
+</section>
+
+
+<script src="{{ url_for('static', filename='js/scripty.js') }}"></script>
+</body>
+</html>

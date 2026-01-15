@@ -1,0 +1,745 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #000;
+    color: #fff;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* CONTEÚDO */
+.hero-content {
+    width: 100%;
+    max-width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* LADO ESQUERDO */
+.hero-left h1 {
+    font-size: 64px;
+    line-height: 1;
+}
+
+.hero-left .small {
+    font-weight: 300;
+    font-size: 36px;
+}
+
+.hero-left .big {
+    font-weight: 900;
+}
+.hero-left {
+    position: relative;
+}
+
+.hero-left::before {
+    content: "";
+    position: absolute;
+    left: -20px;
+    top: 10px;
+    width: 4px;
+    height: 100%;
+    background: #ffffff;
+}
+
+.hero-left .name {
+    margin-top: 20px;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.hero-left .name span {
+    font-weight: 300;
+}
+
+/* LADO DIREITO */
+.hero-right {
+    text-align: left;
+    max-width: 400px;
+    color: #ffffff;
+}
+
+.hero-right h2 {
+    font-size: 32px;
+    font-weight: 00;
+}
+
+.hero-right p {
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+/* CTA */
+.cta {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.cta:hover {
+    background: #ffffff;
+    transform: scale(1.05);
+}
+
+/* IMAGEM */
+.hero-image {
+    position: absolute;
+    bottom: 0;
+    left: 49.4%;
+    transform: translateX(-50%);
+    z-index: 1;
+    pointer-events: none;
+    
+}
+
+.hero-image img {
+    height: 100vh;
+    max-height: 900px;
+    object-fit: contain;
+    filter: brightness(0.9) contrast(1.15) saturate(1);
+}
+
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .hero {
+        background: #000;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero-right {
+        color: #fff;
+    }
+
+    .cta {
+        background: #757575;
+        color: #000;
+    }
+
+    .hero-image {
+        position: relative;
+        left: 0;
+        transform: none;
+        margin-top: 30px;
+    }
+}
+
+
+/* =========================
+   SEÇÕES GERAIS
+========================= */
+
+section {
+    padding: 100px 40px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 60px;
+}
+
+/* =========================
+   BENEFÍCIOS
+========================= */
+
+.benefits {
+    background: #000;
+    color: #fff;
+}
+
+.benefits-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.benefit {
+    background: #0e0e0e;
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.benefit:hover {
+    transform: translateY(-8px);
+    border-color: #9AE600;
+}
+
+.benefit h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #9AE600;
+}
+
+.benefit p {
+    font-size: 15px;
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+/* =========================
+   PROCESSO / COMO FUNCIONA
+========================= */
+
+.process {
+    background: linear-gradient(135deg, #9AE600, #7ED957);
+    color: #000;
+}
+
+.steps {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.step {
+    background: rgba(0,0,0,0.08);
+    padding: 40px;
+    border-radius: 20px;
+    flex: 1;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.step:hover {
+    transform: translateY(-6px);
+    background: rgba(0,0,0,0.12);
+}
+
+.step span {
+    display: block;
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.step p {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* =========================
+   FADE NAS LATERAIS DO CAROUSEL (FINAL)
+========================= */
+
+.testimonial-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* Fade esquerdo e direito */
+.testimonial-wrapper::before,
+.testimonial-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 160px;              /* mais suave */
+    height: 100%;
+    z-index: 5;                /* acima dos cards */
+    pointer-events: none;
+}
+
+/* Esquerda */
+.testimonial-wrapper::before {
+    left: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,0.85) 40%,
+        rgba(0,0,0,0) 100%
+    );
+}
+
+/* Direita */
+.testimonial-wrapper::after {
+    right: 0;
+    background: linear-gradient(
+        to left,
+        rgba(0,0,0,1) 0%,
+        rgba(0,0,0,0.85) 40%,
+        rgba(0,0,0,0) 100%
+    );
+}
+
+
+
+/* =========================
+   DEPOIMENTOS
+========================= */
+
+/* =========================
+   CAROUSEL DE DEPOIMENTOS
+========================= */
+
+.testimonials {
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+
+.testimonial-wrapper {
+    overflow: hidden;
+    max-width: 100%;
+    position: relative;
+}
+
+.testimonial-track {
+    display: flex;
+    gap: 30px;
+    width: max-content;
+    animation: scrollTestimonials 25s linear infinite;
+}
+
+.testimonial {
+    position: relative;
+    z-index: 1;
+    min-width: 320px;
+    max-width: 320px;
+    background: #0e0e0e;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.testimonial p {
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.testimonial span {
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* ANIMAÇÃO */
+@keyframes scrollTestimonials {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* PAUSAR AO PASSAR O MOUSE (opcional, premium) */
+.testimonial-wrapper:hover .testimonial-track {
+    animation-play-state: paused;
+}
+
+
+
+/* =========================
+   CTA FINAL
+========================= */
+
+.final-cta {
+    background: linear-gradient(135deg, #000, #111);
+    text-align: center;
+    color: #fff;
+}
+
+.final-cta h2 {
+    font-size: 38px;
+    margin-bottom: 30px;
+}
+
+.final-cta .cta {
+    font-size: 15px;
+    padding: 16px 42px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 900px) {
+
+    section {
+        padding: 70px 20px;
+    }
+
+    section h2 {
+        font-size: 30px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        flex-direction: column;
+    }
+
+    .step span {
+        font-size: 36px;
+    }
+
+    .final-cta h2 {
+        font-size: 30px;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.7);
+}
+
+
+/* =========================
+   PROCESSO FUTURISTA
+========================= */
+
+.process {
+    background: linear-gradient(135deg, #9AE600, #7ED957);
+    color: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+/* efeito leve de textura */
+.process::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at top,
+        rgba(255,255,255,0.15),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+.steps {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    position: relative;
+    z-index: 2;
+}
+
+.step {
+    position: relative;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    padding: 50px 30px;
+    text-align: center;
+    transition: 0.4s ease;
+    border: 1px solid rgba(255,255,255,0.35);
+}
+
+/* linha conectando os passos */
+.step::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: -40px;
+    width: 40px;
+    height: 2px;
+    background: rgba(0,0,0,0.25);
+}
+
+.step:last-child::after {
+    display: none;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.35);
+}
+
+/* número */
+.step-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* texto */
+.step p {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .step::after {
+        display: none;
+    }
+}
+/* =========================
+   BOTÕES HERO
+========================= */
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Botão Instagram */
+.cta.instagram {
+    background: linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+/* Hover Instagram */
+.cta.instagram:hover {
+    transform: translateY(-3px) scale(1.05);
+    filter: brightness(1.1);
+}
+
+
+/* =========================
+   HERO MOBILE – AJUSTE FINAL
+========================= */
+
+@media (max-width: 400px) {
+
+    .hero {
+        min-height: 10vh;
+        padding-top: 40px;
+        align-items: flex-start;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    /* Remove detalhe lateral */
+    .hero-left::before {
+        display: none;
+    }
+
+    /* Títulos */
+    .hero-left h1 {
+        font-size: 42px;
+    }
+
+    .hero-left .small {
+        font-size: 22px;
+    }
+
+    .hero-left .name {
+        font-size: 14px;
+    }
+
+    .hero-right {
+        max-width: 100%;
+    }
+
+    .hero-right h1 {
+        font-size: 30px;
+        line-height: 1.2;
+    }
+
+    .hero-right p {
+        font-size: 14px;
+        margin: 16px 0;
+    }
+
+    /* Botões */
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-buttons .cta {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+    }
+
+    /* =========================
+       IMAGEM MOBILE
+    ========================= */
+    .hero-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: start;
+        justify-content: left;
+        z-index: 1;
+        opacity: 0.25; /* imagem vira fundo */
+    }
+
+    .hero-image img {
+        height: 100%;
+        width: auto;
+        max-width: none;
+        object-fit: cover;
+        filter: brightness(0.7) contrast(1.1);
+    }
+
+    /* garante que texto fique acima */
+    .hero-content {
+        position: relative;
+        z-index: 3;
+    }
+    /* força alinhamento à esquerda */
+    .hero-content {
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+    }
+
+    .hero-left h1,
+    .hero-right h1,
+    .hero-right p,
+    .hero-left .name {
+        text-align: left;
+
+    }
+
+    .hero-buttons {
+        gap: 16px;              /* distância entre os botões */
+        margin-top: 20px;       /* respiro em relação ao texto */
+    }
+
+    .hero-buttons .cta {
+        padding: 16px 28px;     /* botão mais confortável no toque */
+    }
+    
+    .cta.instagram {
+    margin-top: 6px;
+}
+/* =========================
+   SCROLL REVEAL – ANIMAÇÃO
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   SCROLL ANIMATION (SEM CLASSE NO HTML)
+========================= */
+
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-animate.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
+
+
+/* =========================
+   ANIMAÇÃO SUAVE DA IMAGEM
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+/* =========================
+   HERO TEXT ALIGN – MOBILE LEFT
+========================= */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-animate.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+
+
+
